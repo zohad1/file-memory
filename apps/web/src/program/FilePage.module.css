@@ -1,0 +1,130 @@
+.head {
+  margin: 0.25rem 0 1.25rem;
+}
+.head h2,
+.head p {
+  overflow-wrap: anywhere;
+}
+.gone {
+  margin-top: 0.5rem;
+  color: var(--red);
+  font-weight: 600;
+}
+.book {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  align-items: start;
+}
+.copies > p {
+  margin-bottom: 0.5rem;
+  color: var(--ink-soft);
+}
+.copies ol {
+  display: grid;
+  gap: 0.25rem;
+  max-height: 34rem;
+  padding: 3px 0 3px 3px;
+  overflow-y: auto;
+}
+.copies button,
+.pad {
+  --paper: var(--pink-pale);
+  --edge: var(--pink);
+}
+.copies button[data-paper="yellow"],
+.pad[data-paper="yellow"] {
+  --paper: var(--yellow-pale);
+  --edge: var(--yellow);
+}
+.copies button[data-paper="white"],
+.pad[data-paper="white"] {
+  --paper: var(--white);
+  --edge: var(--rule);
+}
+.copies button {
+  display: grid;
+  width: calc(100% - 0.75rem);
+  min-height: 2.75rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--edge);
+  border-radius: 4px 0 0 4px;
+  background: var(--paper);
+  text-align: left;
+  font-family: var(--typed);
+}
+.copies button:hover {
+  width: calc(100% - 0.375rem);
+}
+.copies button[aria-pressed="true"] {
+  width: 100%;
+  border-color: var(--carbon);
+  border-right-color: var(--paper);
+  font-weight: 700;
+}
+.copies small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+}
+/* The other sheets of the book lie under the one that is open. */
+.pad {
+  position: relative;
+  margin: 0 0.75rem 0.75rem -1px;
+  border: 1px solid var(--carbon);
+  border-radius: 0 4px 4px;
+  background: var(--paper);
+  box-shadow:
+    5px 5px 0 -1px var(--yellow),
+    5px 5px 0 0 var(--carbon),
+    10px 10px 0 -1px var(--pink),
+    10px 10px 0 0 var(--carbon);
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--edge);
+}
+.top p {
+  font: 700 1rem / 1.4 var(--typed);
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.said {
+  padding: 0.75rem 1rem;
+  background: var(--carbon-pale);
+  font-weight: 600;
+}
+@container (max-width: 40rem) {
+  .book {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .copies ol {
+    display: flex;
+    max-height: none;
+    padding: 3px;
+    overflow: auto hidden;
+  }
+  .copies button,
+  .copies button:hover,
+  .copies button[aria-pressed="true"] {
+    width: 9.5rem;
+    height: 100%;
+    border-radius: 4px;
+    align-content: start;
+  }
+  .copies button[aria-pressed="true"] {
+    border-color: var(--carbon);
+  }
+  .pad {
+    margin-left: 0;
+    border-radius: 4px;
+  }
+}
