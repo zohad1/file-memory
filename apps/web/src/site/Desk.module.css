@@ -1,0 +1,106 @@
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1.25rem;
+}
+.wait {
+  display: grid;
+  min-height: 44rem;
+  place-content: center;
+  color: var(--white);
+}
+.computer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--white);
+}
+.computer > p {
+  color: #d5dbf8;
+}
+.files {
+  display: grid;
+  font-family: var(--typed);
+}
+.files button,
+.files span {
+  display: block;
+  width: 100%;
+  min-height: 2.125rem;
+  padding: 0.3125rem 0.625rem;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: #d5dbf8;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.files button:hover {
+  background: var(--carbon-soft);
+}
+.files button[aria-pressed="true"] {
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+}
+.screen {
+  display: grid;
+  flex: 1;
+  min-height: 13rem;
+}
+.screen textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--white);
+  font: 1rem / 1.5 var(--typed);
+  resize: none;
+  transition: background 0.08s;
+}
+.screen[data-dark] textarea {
+  background: #05060d;
+}
+.actions {
+  display: grid;
+  gap: 0.5rem;
+}
+.computer .said {
+  min-height: 7.5rem;
+  color: var(--yellow);
+  font-weight: 600;
+}
+.computer :focus-visible,
+.window :focus-visible {
+  outline-color: var(--carbon-soft);
+}
+.computer :focus-visible {
+  outline-color: var(--yellow);
+}
+.window {
+  overflow: hidden;
+  height: 46rem;
+  border: 1px solid var(--carbon-soft);
+  border-radius: 6px;
+  background: #05060d;
+}
+.window > div {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.window > [data-dark] {
+  visibility: hidden;
+}
+@media (max-width: 60rem) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .computer .said {
+    min-height: 0;
+  }
+  .window {
+    height: 40rem;
+  }
+}
