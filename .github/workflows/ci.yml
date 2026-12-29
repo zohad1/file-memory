@@ -1,0 +1,72 @@
+name: CI
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+        if: hashFiles('apps/web/package.json') != ''
+      # There is nothing to compile before the first crate is there.
+      - run: |
+          cargo fmt --check
+          cargo clippy --workspace --exclude file-memory --all-targets
+          cargo test --workspace --exclude file-memory --release
+        if: hashFiles('crates/*/Cargo.toml') != ''
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: |
+          cargo clippy --all-targets
+          cargo test --release
+        if: hashFiles('crates/*/Cargo.toml') != ''
+      - run: npm ci
+        if: hashFiles('apps/web/program.html') != ''
+      - run: npm run build:program
+        if: hashFiles('apps/web/program.html') != ''
+      - run: npm run test:program
+        if: hashFiles('apps/web/program.html') != ''
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: window-tests
+          path: apps/web/test-results
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+        if: hashFiles('apps/web/index.html') != ''
+      - run: npm run build
+        if: hashFiles('apps/web/index.html') != ''
+      - run: npm run test:e2e
+        if: hashFiles('apps/web/index.html') != ''
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: playwright-traces
+          path: apps/web/test-results
