@@ -1,0 +1,33 @@
+[package]
+name = "file-memory"
+description = "A small Windows program that keeps every version of your files."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+memory.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+include_dir = "0.7.4"
+notify = "9.0.1"
+rfd = { version = "0.18.0", default-features = false }
+tao = "0.38.0"
+tray-icon = { version = "0.29.0", default-features = false }
+windows-registry = "0.101.0"
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Threading",
+] }
+wry = "0.58.2"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1.34"
+
+[lints]
+workspace = true
