@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/zohad1/file-memory/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zohad1/file-memory/actions/workflows/ci.yml)
 
+**Try it: [file-memory.vercel.app](https://file-memory.vercel.app)**
+
 **Saved over it? The old one is still there.** A small Windows program that keeps a copy each time a file changes, says in words what changed, and brings any copy back with one click.
 
 ![A letter in Word: Thursday became Friday, and a line was added](docs/images/letter.webp)
