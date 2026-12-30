@@ -1,4 +1,4 @@
-import { type ChildProcess, spawn } from 'node:child_process';
+import { type ChildProcess, spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -26,14 +26,27 @@ function start(...args: string[]): ChildProcess {
 }
 
 async function openWindow(): Promise<Page> {
-  // The first window on a new computer may take half a minute.
-  for (let i = 0; i < 300 && !browser; i++) {
-    browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`).catch(() => undefined);
-    if (!browser) await sleep(200);
+  // The first window on a new computer may take half a minute. The browser answers before it has a
+  // page.
+  const end = Date.now() + 60_000;
+  while (Date.now() < end) {
+    browser ??= await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`).catch(() => undefined);
+    const pages = browser?.contexts().flatMap((context) => context.pages()) ?? [];
+    if (pages[0]) return pages[0];
+    await sleep(200);
   }
-  const page = browser?.contexts()[0]?.pages()[0];
-  if (!page) throw new Error('There is no window.');
-  return page;
+  throw new Error(browser ? 'The window has no page.' : 'There is no window.');
+}
+
+/** The browser holds its files for a while after its end. What is left is for Windows to tidy. */
+async function tidy(folder: string): Promise<void> {
+  for (let i = 0; i < 20; i++) {
+    try {
+      return rmSync(folder, { recursive: true, force: true });
+    } catch {
+      await sleep(500);
+    }
+  }
 }
 
 test.beforeEach(() => {
@@ -47,9 +60,9 @@ test.beforeEach(() => {
 test.afterEach(async () => {
   await browser?.close();
   browser = undefined;
-  program?.kill();
-  await sleep(1500);
-  rmSync(home, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 });
+  // With its browser, which would hold the folder for some more seconds.
+  if (program?.pid) spawnSync('taskkill', ['/pid', String(program.pid), '/T', '/F']);
+  await tidy(home);
 });
 
 test('shows what changed in a Word letter and brings the old one back', async () => {
