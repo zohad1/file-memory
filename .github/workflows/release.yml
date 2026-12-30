@@ -1,0 +1,34 @@
+# Builds the program for Windows from the code of a release, and puts it there.
+name: Release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  program:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:program
+      - name: Let the test look into the window
+        shell: pwsh
+        run: |
+          $key = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item -Path $key -Force | Out-Null
+          Set-ItemProperty -Path $key -Name 'file-memory.exe' -Value '--remote-debugging-port=9333'
+      - run: npm run test:program
+      - name: Put the program, its fingerprint and the rescue script on the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          cp target/release/file-memory.exe tools/restore.py .
+          sha256sum file-memory.exe restore.py > SHA256SUMS.txt
+          gh release upload "$TAG" file-memory.exe restore.py SHA256SUMS.txt --clobber
