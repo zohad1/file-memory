@@ -16,6 +16,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:program
+      - name: Let the test look into the window
+        shell: pwsh
+        run: |
+          $key = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item -Path $key -Force | Out-Null
+          Set-ItemProperty -Path $key -Name 'file-memory.exe' -Value '--remote-debugging-port=9333'
       - run: npm run test:program
       - name: Put the program, its fingerprint and the rescue script on the release
         shell: bash
