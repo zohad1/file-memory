@@ -26,7 +26,8 @@ function start(...args: string[]): ChildProcess {
 }
 
 async function openWindow(): Promise<Page> {
-  for (let i = 0; i < 100 && !browser; i++) {
+  // The first window on a new computer may take half a minute.
+  for (let i = 0; i < 300 && !browser; i++) {
     browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`).catch(() => undefined);
     if (!browser) await sleep(200);
   }
