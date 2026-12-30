@@ -56,7 +56,7 @@ function past(): [number, Texts][] {
 interface Exports {
   memory: WebAssembly.Memory;
   room(length: number): number;
-  free(at: number, length: number): void;
+  give_back(at: number, length: number): void;
   answer(at: number, length: number): number;
 }
 
@@ -102,14 +102,14 @@ export class DemoComputer implements Backend {
 
   #bytes(name: string, ask: object): Uint8Array<ArrayBuffer> {
     const question = new TextEncoder().encode(JSON.stringify({ name, ask }));
-    const { memory, room, answer, free } = this.#engine;
+    const { memory, room, answer, give_back } = this.#engine;
     const at = room(question.length);
     new Uint8Array(memory.buffer, at, question.length).set(question);
     const found = answer(at, question.length);
     const length = new DataView(memory.buffer).getUint32(found, true);
     const kind = new Uint8Array(memory.buffer)[found + 4];
     const bytes = new Uint8Array(memory.buffer).slice(found + 5, found + 5 + length);
-    free(found, length + 5);
+    give_back(found, length + 5);
     if (kind === 1) throw new Error(new TextDecoder().decode(bytes));
     return bytes;
   }

@@ -157,7 +157,7 @@ pub extern "C" fn room(len: usize) -> *mut u8 {
 /// # Safety
 /// `at` and `len` have to be from [`room`] or from an answer, and may be given back only once.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn free(at: *mut u8, len: usize) {
+pub unsafe extern "C" fn give_back(at: *mut u8, len: usize) {
     // SAFETY: the page gives back what it got, as said above.
     drop(unsafe { Box::from_raw(std::ptr::slice_from_raw_parts_mut(at, len)) });
 }
