@@ -1,0 +1,18 @@
+[package]
+name = "demo"
+description = "The memory of files in a web page, on a disk that is only pretended."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+memory.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
