@@ -44,6 +44,14 @@ jobs:
         if: hashFiles('apps/web/program.html') != ''
       - run: npm run build:program
         if: hashFiles('apps/web/program.html') != ''
+      # Everything runs as administrator here, and then WebView2 only listens to the policy of the
+      # computer.
+      - name: Let the test look into the window
+        shell: pwsh
+        run: |
+          $key = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item -Path $key -Force | Out-Null
+          Set-ItemProperty -Path $key -Name 'file-memory.exe' -Value '--remote-debugging-port=9333'
       - run: npm run test:program
         if: hashFiles('apps/web/program.html') != ''
       - uses: actions/upload-artifact@v5

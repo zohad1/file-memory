@@ -1,0 +1,17 @@
+.sheet {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 2px solid var(--red);
+  border-radius: 4px;
+  background: var(--pink-pale);
+}
+.sheet p {
+  max-width: 62ch;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

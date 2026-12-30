@@ -1,0 +1,85 @@
+.search {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 28rem;
+  margin-bottom: 1.5rem;
+}
+.search label {
+  font-weight: 600;
+}
+.search input {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--carbon-soft);
+  border-radius: 4px;
+  background: var(--white);
+}
+.empty {
+  padding: 2rem 0;
+  color: var(--ink-soft);
+}
+.day {
+  margin-bottom: 1.75rem;
+}
+.day h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+}
+.day ul {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--white);
+}
+.day li + li {
+  border-top: 1px solid var(--rule);
+}
+.day button {
+  display: grid;
+  grid-template: "time name what" "time folder folder" / 3.5rem 1fr auto;
+  gap: 0 0.75rem;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.day button:hover {
+  background: var(--carbon-pale);
+}
+.day button:focus-visible {
+  outline-offset: -3px;
+}
+.day time {
+  grid-area: time;
+  color: var(--ink-soft);
+  font: 1rem / 1.5 var(--typed);
+}
+.name {
+  grid-area: name;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.what {
+  grid-area: what;
+  color: var(--carbon);
+}
+.what[data-gone] {
+  color: var(--red);
+}
+.folder {
+  grid-area: folder;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+.more {
+  display: flex;
+  gap: 0.5rem;
+}
+@container (max-width: 34rem) {
+  .day button {
+    grid-template: "time name" "time what" "time folder" / 3.5rem 1fr;
+  }
+}

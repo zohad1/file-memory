@@ -1,0 +1,125 @@
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+.when legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 600;
+}
+.when button[aria-pressed="true"] {
+  background: var(--carbon);
+  color: var(--white);
+}
+.when label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.when input {
+  min-height: 2.75rem;
+  padding: 0 0.625rem;
+  border: 1.5px solid var(--carbon-soft);
+  border-radius: 4px;
+  background: var(--white);
+  font-family: var(--typed);
+}
+.way {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.way button {
+  overflow-wrap: anywhere;
+}
+.way button + button::before {
+  content: "\\";
+  display: inline-block;
+  margin-right: 0.5rem;
+  color: var(--ink-soft);
+}
+.way [aria-current] {
+  color: var(--ink);
+  text-decoration: none;
+}
+.sheet {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--white);
+}
+/* An old state is on yellow paper, so that nobody takes it for what is there now. */
+.sheet[data-old] {
+  border-color: var(--yellow);
+  background: var(--yellow-pale);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 4rem;
+  padding: 0.625rem 1rem;
+}
+.ask,
+.said {
+  padding: 0.875rem 1rem;
+  border-top: 1px solid var(--rule);
+  background: var(--carbon-pale);
+}
+.ask p {
+  max-width: 60ch;
+  margin-bottom: 0.75rem;
+}
+.ask div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.said {
+  font-weight: 600;
+}
+.sheet > p:last-child:not(.said) {
+  padding: 1rem;
+}
+.list li {
+  border-top: 1px solid var(--rule);
+}
+.sheet[data-old] .list li {
+  border-top-color: var(--yellow);
+}
+.list button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.list button:hover {
+  background: var(--carbon-pale);
+}
+.list button:focus-visible {
+  outline-offset: -3px;
+}
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.list [data-folder] .name {
+  font-weight: 700;
+}
+.list [data-folder] .name::after {
+  content: " \\";
+  color: var(--ink-soft);
+}
